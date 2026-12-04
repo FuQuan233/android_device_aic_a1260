@@ -1,0 +1,17 @@
+diff --git a/audio/aidl/default/Module.cpp b/audio/aidl/default/Module.cpp
+index 6f37f0b..384c2b1 100644
+--- a/audio/aidl/default/Module.cpp
++++ b/audio/aidl/default/Module.cpp
+@@ -1825,7 +1825,11 @@ ndk::ScopedAStatus Module::populateConnectedDevicePort(AudioPort* audioPort, int
+         return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+     }
+     const auto& devicePort = audioPort->ext.get<AudioPortExt::device>();
+-    if (!devicePort.device.type.connection.empty()) {
++    // Analog jacks use the fixed PCM profiles of their routable mix ports.
++    // Unlike USB / HDMI, the connector has no capabilities to negotiate.
++    if (!devicePort.device.type.connection.empty() &&
++        devicePort.device.type.connection !=
++            ::aidl::android::media::audio::common::AudioDeviceDescription::CONNECTION_ANALOG) {
+         LOG(ERROR) << __func__ << ": " << mType << ": module implementation must override "
+                                                   "'populateConnectedDevicePort' "
+                    << "to handle connection of external devices.";

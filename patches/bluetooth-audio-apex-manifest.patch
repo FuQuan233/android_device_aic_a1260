@@ -1,0 +1,18 @@
+diff --git a/bluetooth/audio/aidl/default/Android.bp b/bluetooth/audio/aidl/default/Android.bp
+index 38b929b..66db28d 100644
+--- a/bluetooth/audio/aidl/default/Android.bp
++++ b/bluetooth/audio/aidl/default/Android.bp
+@@ -10,7 +10,12 @@ package {
+ cc_library_shared {
+     name: "android.hardware.bluetooth.audio-impl",
+     vendor: true,
+-    vintf_fragments: ["bluetooth_audio.xml"],
++    // A1260 keeps the Bluetooth provider in the audio APEX. Installing this
++    // library for its analog HAL must not add the same instance a second time.
++    vintf_fragments: select(soong_config_variable("aic_a1260", "mt6580_arm32_kernel"), {
++        "true": [],
++        default: ["bluetooth_audio.xml"],
++    }),
+     defaults: [
+         "aconfig_lib_cc_static_link.defaults",
+         "latest_android_hardware_bluetooth_audio_ndk_shared",

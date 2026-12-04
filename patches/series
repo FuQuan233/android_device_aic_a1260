@@ -1,0 +1,10 @@
+build/soong a528a88bd553d2a449ad9338a3e944b89a164971 soong-memory-tuning.patch
+vendor/lineage 08c3f6db7201e66f3006a1f2742dff929060c995 lineage-kernel-module-detection.patch
+external/minigbm ce79bbee67b3e2ea7abb110e1415e9ceceaa6471 minigbm-mt6580-display-and-lima.patch
+external/drm_hwcomposer 87daba89b05fabc7f1e9316e3f283f19fd0c45cd drm-hwcomposer-mt6580-utgard.patch
+external/drm_hwcomposer 87daba89b05fabc7f1e9316e3f283f19fd0c45cd drm-hwcomposer-fb-diagnostics.patch
+packages/modules/Connectivity 7c04d866538e6f689823b769fb5c1e614ca0e295 mt6580-native-arm32-netbpfload.patch
+hardware/interfaces 13fc23dae0dcd24fc2411d74f54a407999eaf555 health-loop-drain-before-rearm.patch
+hardware/interfaces 13fc23dae0dcd24fc2411d74f54a407999eaf555 audio-primary-analog-jacks.patch
+hardware/interfaces 13fc23dae0dcd24fc2411d74f54a407999eaf555 bluetooth-audio-apex-manifest.patch
+system/sepolicy d61fd80832f558d52de026097d30d695634e8b0f platform-statistics-policy.patch
